@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-cranberry-50: #fbf4f7;
+  --color-cranberry-100: #f9eaf0;
+  --color-cranberry-200: #f4d6e3;
+  --color-cranberry-300: #ecb5cb;
+  --color-cranberry-400: #df87a8;
+  --color-cranberry-500: #d16188;
+  --color-cranberry-600: #be4468;
+  --color-cranberry-700: #a33351;
+  --color-cranberry-800: #872d44;
+  --color-cranberry-900: #72293c;
+  --color-cranberry-950: #44131f;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #faf5f7;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-raised: #ffffff;
+  --text: #16080f;
+  --text-muted: #4e3842;
+  --accent: #a33351;
+  --accent-soft: #f4d6e3;
+  --border: rgba(163, 51, 81, 0.2);
+  --dot-color: rgba(163, 51, 81, 0.1);
+  --dot-color-strong: rgba(163, 51, 81, 0.18);
+  --glow-1: rgba(244, 214, 227, 0.45);
+  --glow-2: rgba(236, 181, 203, 0.3);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg: #170b10;
+  --surface: rgba(40, 19, 27, 0.6);
+  --surface-raised: #251119;
+  --text: #f9eaf0;
+  --text-muted: #c99aab;
+  --accent: #df87a8;
+  --accent-soft: #872d44;
+  --border: rgba(223, 135, 168, 0.16);
+  --star-color: rgba(249, 234, 240, 0.55);
+  --star-color-dim: rgba(249, 234, 240, 0.22);
+  --glow-1: rgba(114, 41, 60, 0.45);
+  --glow-2: rgba(68, 19, 31, 0.5);
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+/* ---- Background pattern: dark = starfield, light = dot grid ---- */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-bg);
+  transition: background-color 0.4s ease;
+}
+
+.bg-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 15%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 40% 85%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 60%, var(--dot-color-strong) 100%, transparent 100%),
+    radial-gradient(1px 1px at 75% 45%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 95% 80%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 30% 10%, var(--dot-color-strong) 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 50%, var(--dot-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 5% 95%, var(--dot-color) 100%, transparent 100%);
+  background-repeat: repeat;
+  background-size: 340px 340px;
+}
+
+.dark .bg-pattern::before {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, var(--star-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, var(--star-color-dim) 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 15%, var(--star-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 40% 85%, var(--star-color-dim) 100%, transparent 100%),
+    radial-gradient(2px 2px at 10% 60%, var(--star-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 75% 45%, var(--star-color-dim) 100%, transparent 100%),
+    radial-gradient(1px 1px at 95% 80%, var(--star-color) 100%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 30% 10%, var(--star-color-dim) 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 50%, var(--star-color) 100%, transparent 100%),
+    radial-gradient(1px 1px at 5% 95%, var(--star-color-dim) 100%, transparent 100%);
+}
+
+.bg-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, var(--glow-1), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 30%, var(--glow-2), transparent 60%);
+  opacity: 0.8;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Horizontal drag-scroll rows (Tech Stack) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Loader ring keyframe */
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-pulse {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes loader-pulse-inner {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
