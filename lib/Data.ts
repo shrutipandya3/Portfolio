@@ -152,7 +152,7 @@ export const projects: Project[] = [
       "Architected a high-availability serverless platform using Cloudflare Workers and Turborepo, achieving sub-100ms global latency through edge-side authentication and optimized build pipelines.",
       "Engineered a scalable Prisma/PostgreSQL persistence layer with specialized connection pooling to maintain high performance across distributed, ephemeral serverless environments.",
     ],
-    github: "/",
+    github: "https://github.com/shrutipandya3/blog-app-monorepo",
     live: "/",
   },
   {
@@ -163,7 +163,7 @@ export const projects: Project[] = [
       "Engineered a decoupled, real-time asset exchange platform using TypeScript, linking an independent Next.js client with a high-performance Node.js backend handling live market subscriptions.",
       "Architected a low-latency data pipeline utilizing Redis Pub/Sub for real-time market updates and Redis Queues to asynchronously offload order book updates and PostgreSQL database writes.",
     ],
-    github: "/",
+    github: "https://github.com/shrutipandya3/Asset-Exchange-Application",
     live: "/",
   },
 ];

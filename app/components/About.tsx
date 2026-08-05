@@ -109,7 +109,9 @@ export function About() {
 
           <a
             href={profile.resumeUrl}
-            download
+            download="Shruti_Pandya_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-cranberry-600 px-6 py-3 font-mono text-sm font-medium text-cranberry-50 transition-all hover:bg-cranberry-700 hover:shadow-[0_4px_20px_rgba(190,68,104,0.4)] dark:bg-cranberry-500 dark:text-cranberry-950 dark:hover:bg-cranberry-400"
           >
             <Download size={15} /> Download Resume

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { techStack } from "@/lib/Data";
 import {
@@ -17,13 +17,38 @@ const categoryIcons = [Code2, Layout, Server, Database, Cloud, Wrench];
 
 export function TechStack() {
   const targetRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scrollRange, setScrollRange] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: targetRef,
   });
 
+  useEffect(() => {
+    const updateScrollRange = () => {
+      if (containerRef.current && containerRef.current.parentElement) {
+        const containerWidth = containerRef.current.scrollWidth;
+        const computedStyle = window.getComputedStyle(
+          containerRef.current.parentElement
+        );
+        const paddingLeft = parseFloat(computedStyle.paddingLeft) || 0;
+        const paddingRight = parseFloat(computedStyle.paddingRight) || 0;
+        const contentWidth =
+          containerRef.current.parentElement.clientWidth -
+          paddingLeft -
+          paddingRight;
+
+        setScrollRange(Math.max(0, containerWidth - contentWidth));
+      }
+    };
+
+    updateScrollRange();
+    window.addEventListener("resize", updateScrollRange);
+    return () => window.removeEventListener("resize", updateScrollRange);
+  }, []);
+
   // Transform vertical scroll to horizontal translation
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"]);
+  const x = useTransform(scrollYProgress, [0, 1], [0, -scrollRange]);
 
   return (
     <section
@@ -69,7 +94,7 @@ export function TechStack() {
 
         {/* Horizontal Cards Container */}
         <div className="mt-10 overflow-hidden px-8 md:px-16 lg:px-24 w-full">
-          <motion.div style={{ x }} className="flex gap-8 w-max pb-4">
+          <motion.div ref={containerRef} style={{ x }} className="flex gap-8 w-max pb-4">
             {techStack.map((card, i) => {
               const Icon = categoryIcons[i] ?? Code2;
               return (

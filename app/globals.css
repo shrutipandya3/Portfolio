@@ -28,7 +28,7 @@
 }
 
 :root {
-  --bg: #faf5f7;
+  --bg: #f7e3ed;
   --surface: rgba(255, 255, 255, 0.88);
   --surface-raised: #ffffff;
   --text: #16080f;
@@ -38,8 +38,8 @@
   --border: rgba(163, 51, 81, 0.2);
   --dot-color: rgba(163, 51, 81, 0.1);
   --dot-color-strong: rgba(163, 51, 81, 0.18);
-  --glow-1: rgba(244, 214, 227, 0.45);
-  --glow-2: rgba(236, 181, 203, 0.3);
+  --glow-1: rgba(244, 214, 227, 0.55);
+  --glow-2: rgba(236, 181, 203, 0.4);
   color-scheme: light;
 }
 

@@ -69,6 +69,7 @@ function ProjectCard({
       transition={{ duration: 0.55, ease: "easeOut", delay: index * 0.1 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
+      onClick={() => setHovered((prev) => !prev)}
       whileHover={{ y: -6 }}
       className="relative flex min-h-[520px] sm:min-h-[580px] flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 hover:border-[var(--color-accent)]/50 hover:shadow-xl cursor-pointer"
     >
@@ -139,24 +140,34 @@ function ProjectCard({
             </div>
 
             {/* Action buttons */}
-            <div className="mt-5 flex items-center gap-3.5">
-              <a
-                href={project.github}
-                aria-label={`${project.title} GitHub`}
-                className="flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2 font-mono text-xs text-[var(--color-text)] transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-cranberry-500/5"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <GitBranchIcon size={13} strokeWidth={1.8} /> GitHub
-              </a>
-              <a
-                href={project.live}
-                aria-label={`${project.title} live demo`}
-                className="flex items-center gap-2 rounded-full bg-cranberry-600 px-4 py-2 font-mono text-xs text-cranberry-50 transition-all hover:bg-cranberry-700 dark:bg-cranberry-500 dark:text-cranberry-950 dark:hover:bg-cranberry-400"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLinkIcon size={13} strokeWidth={1.8} /> Live Demo
-              </a>
-            </div>
+            {(project.github && project.github !== "/" || project.live && project.live !== "/") && (
+              <div className="mt-5 flex items-center gap-3.5">
+                {project.github && project.github !== "/" && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} GitHub`}
+                    className="flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2 font-mono text-xs text-[var(--color-text)] transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-cranberry-500/5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <GitBranchIcon size={13} strokeWidth={1.8} /> GitHub
+                  </a>
+                )}
+                {project.live && project.live !== "/" && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} live demo`}
+                    className="flex items-center gap-2 rounded-full bg-cranberry-600 px-4 py-2 font-mono text-xs text-cranberry-50 transition-all hover:bg-cranberry-700 dark:bg-cranberry-500 dark:text-cranberry-950 dark:hover:bg-cranberry-400"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ExternalLinkIcon size={13} strokeWidth={1.8} /> Live Demo
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
